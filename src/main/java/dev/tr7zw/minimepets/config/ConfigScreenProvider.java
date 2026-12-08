@@ -34,6 +34,22 @@ public class ConfigScreenProvider {
             WGridPanel whitelistPage = new WGridPanel(8);
             whitelistPage.setSize(45 * 8, 22 * 8);
 
+            List<OptionInstance> options = new ArrayList<>();
+
+            options.add(
+                    getOnOffOption("text.minimepets.whitelist", () -> MiniMeShared.CONFIG_MANAGER.getConfig().whitelist,
+                            b -> MiniMeShared.CONFIG_MANAGER.getConfig().whitelist = b));
+
+            options.add(getOnOffOption("text.minimepets.prioritizeServerPlayerSkins",
+                    () -> MiniMeShared.CONFIG_MANAGER.getConfig().prioritizeServerPlayerSkins,
+                    b -> MiniMeShared.CONFIG_MANAGER.getConfig().prioritizeServerPlayerSkins = b));
+
+            var optionList = createOptionList(options);
+            optionList.setGap(-1);
+            optionList.setSize(6 * 20, 2 * 20);
+
+            wTabPanel.add(optionList, b -> b.title(ComponentProvider.literal("Settings")));
+
             whitelistPage.add(getList(MiniMeShared.CONFIG_MANAGER.getConfig().names), 0, 0, 45, 20);
 
             WTextField addBox = new WTextField();
@@ -52,22 +68,6 @@ public class ConfigScreenProvider {
             whitelistPage.add(addButton, 38, 20, 6, 2);
 
             wTabPanel.add(whitelistPage, b -> b.title(ComponentProvider.translatable("text.minimepets.tab.whitelist")));
-
-            List<OptionInstance> options = new ArrayList<>();
-
-            options.add(
-                    getOnOffOption("text.minimepets.whitelist", () -> MiniMeShared.CONFIG_MANAGER.getConfig().whitelist,
-                            b -> MiniMeShared.CONFIG_MANAGER.getConfig().whitelist = b));
-
-            options.add(getOnOffOption("text.minimepets.prioritizeServerPlayerSkins",
-                    () -> MiniMeShared.CONFIG_MANAGER.getConfig().prioritizeServerPlayerSkins,
-                    b -> MiniMeShared.CONFIG_MANAGER.getConfig().prioritizeServerPlayerSkins = b));
-
-            var optionList = createOptionList(options);
-            optionList.setGap(-1);
-            optionList.setSize(6 * 20, 2 * 20);
-
-            wTabPanel.add(optionList, b -> b.title(ComponentProvider.literal("Settings")));
 
             root.add(wTabPanel, 0, 1, 43, 25);
 
@@ -97,7 +97,7 @@ public class ConfigScreenProvider {
             return key.identifier().toString();
             //? } else {
 
-            /* return key.location().toString();
+            /*return key.location().toString();
             *///? }
         }
 
